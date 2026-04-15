@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TestSite — Welcome</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #F7F4EE;
+      --ink: #1A1814;
+      --muted: #7A7468;
+      --accent: #C4501A;
+      --card-bg: #FFFFFF;
+      --border: rgba(0,0,0,0.08);
+      --serif: 'DM Serif Display', Georgia, serif;
+      --sans: 'DM Sans', system-ui, sans-serif;
+    }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 2.5rem;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      z-index: 100;
+    }
+    .logo {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      letter-spacing: -0.02em;
+    }
+    .logo span { color: var(--accent); font-style: italic; }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+    nav ul a {
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 400;
+      color: var(--muted);
+      transition: color .2s;
+      letter-spacing: 0.01em;
+    }
+    nav ul a:hover { color: var(--ink); }
+    .nav-cta {
+      background: var(--ink);
+      color: #fff !important;
+      padding: 0.5rem 1.2rem;
+      border-radius: 100px;
+      font-weight: 500 !important;
+      transition: background .2s !important;
+    }
+    .nav-cta:hover { background: var(--accent) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 6rem 2.5rem 5rem;
+      text-align: center;
+    }
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(196,80,26,0.1);
+      padding: 0.35rem 1rem;
+      border-radius: 100px;
+      margin-bottom: 1.75rem;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+    }
+    h1 em { color: var(--accent); font-style: italic; }
+    .hero p {
+      font-size: 1.125rem;
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 540px;
+      margin: 0 auto 2.5rem;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--ink);
+      color: #fff;
+      padding: 0.8rem 2rem;
+      border-radius: 100px;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background .2s, transform .15s;
+    }
+    .btn-primary:hover { background: var(--accent); transform: translateY(-1px); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink);
+      padding: 0.8rem 2rem;
+      border-radius: 100px;
+      font-size: 0.9375rem;
+      font-weight: 400;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      transition: border-color .2s, transform .15s;
+    }
+    .btn-ghost:hover { border-color: var(--ink); transform: translateY(-1px); }
+
+    /* ── FEATURE STRIP ── */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .feature-item {
+      background: var(--bg);
+      padding: 2rem 2.5rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+    .feat-icon {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      background: rgba(196,80,26,0.1);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .feat-icon svg { width: 18px; height: 18px; stroke: var(--accent); fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+    .feature-item h3 { font-size: 0.9375rem; font-weight: 500; margin-bottom: 0.25rem; }
+    .feature-item p { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── CARDS SECTION ── */
+    .section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 5rem 2.5rem;
+    }
+    .section-header {
+      margin-bottom: 3rem;
+    }
+    .section-header h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      letter-spacing: -0.03em;
+      margin-bottom: 0.6rem;
+    }
+    .section-header p { color: var(--muted); font-size: 1rem; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: box-shadow .2s, transform .2s;
+    }
+    .card:hover { box-shadow: 0 8px 28px rgba(0,0,0,0.08); transform: translateY(-3px); }
+    .card-img {
+      height: 160px;
+      background: linear-gradient(135deg, #f0ebe1, #e8dfd0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      font-size: 2.5rem;
+      color: var(--muted);
+    }
+    .card-body { padding: 1.25rem 1.5rem 1.5rem; }
+    .card-tag {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+    .card h3 { font-size: 1.05rem; font-weight: 500; margin-bottom: 0.5rem; }
+    .card p { font-size: 0.875rem; color: var(--muted); line-height: 1.65; margin-bottom: 1.25rem; }
+    .card-link {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: gap .2s;
+    }
+    .card-link:hover { gap: 0.6rem; }
+    .card-link::after { content: '→'; }
+
+    /* ── STATS ── */
+    .stats-belt {
+      background: var(--ink);
+      color: #fff;
+    }
+    .stats-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3.5rem 2.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 2rem;
+      text-align: center;
+    }
+    .stat-num {
+      font-family: var(--serif);
+      font-size: 2.8rem;
+      color: #fff;
+      display: block;
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+    .stat-num span { color: var(--accent); }
+    .stat-label { font-size: 0.85rem; color: rgba(255,255,255,0.55); letter-spacing: 0.04em; }
+
+    /* ── TESTIMONIAL ── */
+    .testimonial-section {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 5rem 2.5rem;
+      text-align: center;
+    }
+    blockquote {
+      font-family: var(--serif);
+      font-size: clamp(1.3rem, 3vw, 1.9rem);
+      line-height: 1.4;
+      letter-spacing: -0.02em;
+      margin-bottom: 2rem;
+      color: var(--ink);
+    }
+    blockquote::before { content: '\201C'; color: var(--accent); }
+    blockquote::after  { content: '\201D'; color: var(--accent); }
+    .quote-author { font-size: 0.875rem; color: var(--muted); }
+    .quote-author strong { color: var(--ink); font-weight: 500; }
+
+    /* ── CTA BANNER ── */
+    .cta-banner {
+      background: var(--accent);
+      padding: 4rem 2.5rem;
+      text-align: center;
+    }
+    .cta-banner h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      color: #fff;
+      margin-bottom: 1rem;
+    }
+    .cta-banner p { color: rgba(255,255,255,0.8); margin-bottom: 2rem; }
+    .btn-white {
+      background: #fff;
+      color: var(--accent);
+      padding: 0.85rem 2.2rem;
+      border-radius: 100px;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: transform .2s;
+      display: inline-block;
+    }
+    .btn-white:hover { transform: translateY(-2px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      color: rgba(255,255,255,0.45);
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.82rem;
+    }
+    footer a { color: rgba(255,255,255,0.6); text-decoration: none; }
+    footer a:hover { color: #fff; }
+
+    @media (max-width: 600px) {
+      nav ul { display: none; }
+      .hero { padding: 4rem 1.5rem 3.5rem; }
+      .section { padding: 3.5rem 1.5rem; }
+      .stats-inner { padding: 2.5rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">Test<span>Site</span></div>
+    <ul>
+      <li><a href="#">Features</a></li>
+      <li><a href="#">Pricing</a></li>
+      <li><a href="#">Blog</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#" class="nav-cta">Get started</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <span class="hero-tag">Now in public beta</span>
+    <h1>Build things that<br><em>actually work</em></h1>
+    <p>A beautifully crafted test website to explore layouts, components, and interactions. No fluff — just clean, purposeful design.</p>
+    <div class="hero-btns">
+      <a href="#" class="btn-primary">Start for free</a>
+      <a href="#" class="btn-ghost">View the demo</a>
+    </div>
+  </section>
+
+  <!-- FEATURE STRIP -->
+  <div class="features">
+    <div class="feature-item">
+      <div class="feat-icon">
+        <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      </div>
+      <div>
+        <h3>Live analytics</h3>
+        <p>Track every action in real time with zero config.</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feat-icon">
+        <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <div>
+        <h3>Secure by default</h3>
+        <p>End-to-end encryption on everything, always.</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feat-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </div>
+      <div>
+        <h3>Global CDN</h3>
+        <p>Served from 45 edge locations for instant loads.</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feat-icon">
+        <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      </div>
+      <div>
+        <h3>Open API</h3>
+        <p>Integrate anything with our developer-first API.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ARTICLES -->
+  <section class="section">
+    <div class="section-header">
+      <h2>Latest from the blog</h2>
+      <p>Ideas, tutorials, and updates from the team.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="card-img">✦</div>
+        <div class="card-body">
+          <div class="card-tag">Design</div>
+          <h3>Why whitespace is your best tool</h3>
+          <p>Negative space isn't empty — it's the structure that gives your content room to breathe and be understood.</p>
+          <a href="#" class="card-link">Read article</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-img" style="background: linear-gradient(135deg,#e8f0f7,#d0e4f0);">◈</div>
+        <div class="card-body">
+          <div class="card-tag">Engineering</div>
+          <h3>How we cut page load by 60%</h3>
+          <p>A deep dive into the caching strategy, code splitting, and font subsetting that made it possible.</p>
+          <a href="#" class="card-link">Read article</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-img" style="background: linear-gradient(135deg,#f7ece8,#f0d8d0);">◇</div>
+        <div class="card-body">
+          <div class="card-tag">Product</div>
+          <h3>Shipping features users love</h3>
+          <p>The process we follow from first idea to production — and the mistakes we made along the way.</p>
+          <a href="#" class="card-link">Read article</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-belt">
+    <div class="stats-inner">
+      <div>
+        <span class="stat-num">12<span>k</span></span>
+        <span class="stat-label">Active users</span>
+      </div>
+      <div>
+        <span class="stat-num">99<span>%</span></span>
+        <span class="stat-label">Uptime SLA</span>
+      </div>
+      <div>
+        <span class="stat-num">4.9<span>★</span></span>
+        <span class="stat-label">Average rating</span>
+      </div>
+      <div>
+        <span class="stat-num">3<span>ms</span></span>
+        <span class="stat-label">Median response</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TESTIMONIAL -->
+  <section class="testimonial-section">
+    <blockquote>The cleanest product I've used all year. Everything just makes sense from the first click.</blockquote>
+    <p class="quote-author"><strong>Sarah Chen</strong> — Head of Product, Acme Inc.</p>
+  </section>
+
+  <!-- CTA BANNER -->
+  <div class="cta-banner">
+    <h2>Ready to get started?</h2>
+    <p>No credit card required. Free forever on the starter plan.</p>
+    <a href="#" class="btn-white">Create your account</a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 TestSite. All rights reserved. &nbsp;·&nbsp; <a href="#">Privacy</a> &nbsp;·&nbsp; <a href="#">Terms</a> &nbsp;·&nbsp; <a href="#">Contact</a></p>
+  </footer>
+
+</body>
+</html>
